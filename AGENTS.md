@@ -1,6 +1,6 @@
 # Velvet Heist '84 — Constitución del proyecto
 
-Sigilo táctico asimétrico multijugador (1 ladrón contra 2-4 guardias). 3D isométrico ortográfico en Godot 4.7 (Forward+), arte low-poly neo-noir de 1984.
+Sigilo táctico asimétrico multijugador (1 ladrón contra 1-3 guardias). Diorama 3D cinematográfico («Terciopelo y Latón») en Godot 4.7 (Forward+), atraco elegante y pícaro de 1984 (`docs/gdd/vision-2.md`).
 - Pilares de diseño: @docs/gdd/pillars.md. Toda mecánica, gadget o nivel se mide contra ellos.
 - Diseño por sistemas: `docs/gdd/systems/` (índice en su `README.md`). `docs/gdd/MASTER_GSD.md` se está dividiendo ahí; ante un conflicto manda `systems/`.
 
@@ -42,7 +42,9 @@ Ante una duda de diseño o un conflicto con los pilares: parar y preguntar al us
 ## Versiones y convenciones
 - Godot 4.7.x (la versión exacta se fija en `tools/ci/`). GDScript con tipado estático.
 - 1 unidad en Blender = 1 metro en Godot. Godot: Y-up, -Z forward.
-- Cámara: `Camera3D` ortográfica, rotación (-35.264°, 45°, 0). Movimiento: input (x, 0, y) rotado 45° sobre Y.
+- Cámara de Visión 2.0: `Camera3D` en perspectiva teleobjetivo suave (FOV ~28–32°) gestionada con `Phantom Camera` (`addons/phantom_camera/`). La ortográfica `(-35.264°, 45°, 0)` queda solo para las escenas heredadas v0.1.x. Movimiento: input `(x, 0, y)` rotado según el eje de cámara.
+- Escenarios de Visión 2.0: kit modular `.glb` de Blender ensamblado en escenas `.tscn` reales en Godot (vía Godot MCP), en lugar de mapas rígidos generados por JSON.
+- Bucle visual obligatorio: todo cambio visual, de cámara, iluminación, asset 3D o HUD se valida mirando capturas reales (`look` en Blender MCP o `runtime_screenshot` en Godot MCP).
 - Assets `.glb` inmutables en Godot: el tamaño y el pivote se corrigen en Blender y se reexporta.
 - Los números de juego viven en `.tres` de `data/balance/`; el código los lee de ahí.
 
