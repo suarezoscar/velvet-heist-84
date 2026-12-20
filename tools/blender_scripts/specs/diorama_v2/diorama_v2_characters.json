@@ -1,0 +1,31 @@
+{
+  "name": "diorama_v2_characters",
+  "description": "Personajes estilizados «Terciopelo y Latón» (Hito 2, Visión 2.0): figuritas de diorama elegantes con rostro minimalista bajo ala/visera, sin emisivos, con armature humanoide y animaciones en ciclo.",
+  "assets": [
+    {
+      "name": "thief_velvet",
+      "file": "thief_velvet.glb",
+      "dimensions_m": [0.58, 0.34, 1.73],
+      "triangles": 7696,
+      "triangle_budget": 10000,
+      "pivot": "bottom_center",
+      "animations": ["idle", "walk", "crouch_idle", "crouch_walk", "run"]
+    },
+    {
+      "name": "guard_velvet",
+      "file": "guard_velvet.glb",
+      "dimensions_m": [0.68, 0.56, 1.82],
+      "triangles": 6996,
+      "triangle_budget": 10000,
+      "pivot": "bottom_center",
+      "animations": ["idle", "walk_flashlight", "run"]
+    }
+  ],
+  "generator": "tools/blender_scripts/gen_diorama_characters_v2.py",
+  "source": {
+    "origin": "procedural",
+    "url": "https://github.com/suarezoscar/velvet-heist-84",
+    "license": "CC0-1.0 / proyecto propio",
+    "author": "Velvet Heist '84 (script bpy reproducible)"
+  }
+}
