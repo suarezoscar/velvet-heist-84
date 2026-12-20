@@ -1,0 +1,28 @@
+{
+  "name": "diorama_v2_kit",
+  "description": "Kit modular «Terciopelo y Latón» del Hito 1 del Vertical Slice (Visión 2.0): muros 2.8x0.25m, recorte 0.55m, arco, puerta de fuga, cortina escondite, vitrina con Pieza Maestra, nodo de seguro, escritorio del director, mesa CCTV 1984 y marco de cuadro.",
+  "assets": [
+    "diorama_wall_burgundy.glb",
+    "diorama_wall_emerald.glb",
+    "diorama_wall_office.glb",
+    "diorama_wall_guard.glb",
+    "diorama_wall_cut.glb",
+    "diorama_archway.glb",
+    "diorama_exit_door.glb",
+    "diorama_curtain_hide.glb",
+    "diorama_vitrine_masterpiece.glb",
+    "diorama_security_node.glb",
+    "diorama_cctv_desk.glb",
+    "diorama_director_desk.glb",
+    "diorama_painting_frame.glb"
+  ],
+  "textures_dir": "assets/textures/velvet_brass/",
+  "generator": "tools/blender_scripts/gen_diorama_kit_v2.py",
+  "texture_generator": "tools/blender_scripts/gen_diorama_textures_v2.py",
+  "source": {
+    "origin": "procedural",
+    "url": "https://github.com/suarezoscar/velvet-heist-84",
+    "license": "CC0-1.0 / proyecto propio",
+    "author": "Velvet Heist '84 (script bpy reproducible)"
+  }
+}
