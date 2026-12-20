@@ -1,0 +1,47 @@
+{
+  "name": "diorama_v2_characters",
+  "description": "Personajes estilizados de Visión 2.0 (estilo animación moderna Pixar / Los Increíbles) y linterna Maglite 1984 riggeados con esqueleto mixamorig: y animaciones humanas reales de Mixamo.",
+  "assets": [
+    {
+      "file": "guard_v2.glb",
+      "height_m": 1.82,
+      "max_triangles": 10000,
+      "pivot": "bottom_center",
+      "source": {
+        "origin": "ai_3d",
+        "tool": "FLUX.1-schnell + tencent/Hunyuan3D-2.1 + Mixamo animations + Blender 5.3.1",
+        "date": "2026-12-20",
+        "url": "https://huggingface.co/spaces/tencent/Hunyuan3D-2.1",
+        "license": "Tencent Hunyuan3D 2.1 Community License + Mixamo Royalty-Free",
+        "author": "Óscar / Antigravity (generación guiada)"
+      }
+    },
+    {
+      "file": "thief_v2.glb",
+      "height_m": 1.76,
+      "max_triangles": 10000,
+      "pivot": "bottom_center",
+      "status": "provisional (sustituir por Hunyuan3D-2.1 usando ladron_ref.png)",
+      "source": {
+        "origin": "ai_3d",
+        "tool": "FLUX.1-schnell + trellis-community/TRELLIS + Mixamo animations + Blender 5.3.1",
+        "date": "2026-12-20",
+        "url": "https://huggingface.co/spaces/trellis-community/TRELLIS",
+        "license": "MIT (TRELLIS) + Mixamo Royalty-Free",
+        "author": "Óscar / Antigravity (generación guiada)"
+      }
+    },
+    {
+      "file": "diorama_flashlight.glb",
+      "length_m": 0.26,
+      "max_triangles": 500,
+      "pivot": "center",
+      "source": {
+        "origin": "procedural",
+        "url": "repo:tools/blender_scripts/adapt_characters_v2.py",
+        "license": "CC0-1.0",
+        "author": "Antigravity"
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 - **Guardia**: vigilante clásico de museo europeo de 1984, de silueta robusta y reconocible por su gorra de plato, su uniforme azul marino, su placa de latón y el haz cálido de su linterna Maglite.
 
 ## Reglas
-- **Decisión (Visión 2.0)**: se abandonan los modelos de proporciones realistas diminutas de Mixamo (`thief_crypto.glb`, `guard_swat.glb`) en favor de **siluetas adultas estilizadas** con acabado **PBR estilizado suave** (formas limpias con biseles, sombreado suave y grano PBR fino; sin facetas planas tipo origami, ni cabeza caricaturesca, ni rasgos infantiles). Se leen sin aros neón ni carteles flotantes.
+- **Decisión (Visión 2.0)**: se abandonan los modelos de proporciones realistas diminutas de Mixamo (`thief_crypto.glb`, `guard_swat.glb`) en favor de **personajes 3D estilizados de animación moderna tipo *Pixar* / *Los Increíbles*** (formas suaves ligeramente exageradas y rostros muy expresivos, materiales PBR suaves sin facetas planas tipo origami ni fotorrealismo sucio). Se leen sin aros neón ni carteles flotantes.
 - **Vestuario único del ladrón**: esmoquin azul medianoche de cola corta con solapa burdeos, pantalón estrecho, fedora azul medianoche con cinta fina de latón, zapatos de suela blanda y **guantes blancos nítidos**. Los guantes cumplen una función diegética clave: en penumbra destacan con suavidad y bajo la luz o linterna se delatan con claridad.
 - **Vestuario único del guardia**: uniforme clásico azul marino de 1984 con camisa azul claro, gorra de plato con visera y placa de latón, cinturón de cuero con sus herramientas (bote de talco, carrete de hilo, llave de cerrojo), walkie-talkie y linterna Maglite.
 - **Prohibido en ambos** (pilares 1 y 6): luces emisivas o LED, gafas de visión nocturna o tácticas, cascos, chalecos tácticos tipo SWAT, rodilleras, pistoleras, armas de fuego y manchas que se lean como sangre.
@@ -39,7 +39,9 @@ La legibilidad de la silueta sustituye a las ayudas artificiales:
 
 ## Estado
 - Los modelos antiguos (`assets/models/characters/thief_crypto.glb` y `guard_swat.glb`) se mantienen solo para no romper las escenas v0.1.x existentes.
-- En el **Hito 2 del Vertical Slice** (`docs/gdd/vision-2.md`) se crean los primeros modelos estilizados de ladrón y guardia bajo el estilo «Terciopelo y Latón».
+- **Bloque 2 del Vertical Slice (2026-12-20)**:
+  - **Guardia (`assets/models/diorama_v2/guard_v2.glb`)**: generado con `tencent/Hunyuan3D-2.1` (0 €, PBR 2K) y adaptado en Blender (`tools/blender_scripts/adapt_characters_v2.py`) con auto-rig `mixamorig:`, ≤ 10.000 tris, `1,82 m` y animaciones humanas reales de Mixamo.
+  - **Ladrón (`assets/models/diorama_v2/thief_v2.glb`)**: **provisional** generado con `trellis-community/TRELLIS` (`9.288 tris`, guantes blanqueados en Blender) hasta que se regenere en `tencent/Hunyuan3D-2.1` con la misma referencia `ladron_ref.png` para igualar la calidad facial del guardia.
 
 ## Preguntas abiertas
 Ninguna.

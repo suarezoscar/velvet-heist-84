@@ -1,11 +1,12 @@
 class_name DioramaSliceController
 extends Node3D
-## Controlador del Hito 1 del Vertical Slice («Terciopelo y Latón»).
-## Gestiona el movimiento del foco entre las 4 salas, el efecto «casa de muñecas
-## en penumbra» (atenuando los focos cálidos fuera de la sala activa), el recorte
-## de muros delanteros y el cambio de cámara con PhantomCamera3D.
+## Controlador del Vertical Slice («Terciopelo y Latón»).
+## Gestiona el seguimiento con look-ahead de cámara PhantomCamera3D, el efecto
+## «casa de muñecas en penumbra», el recorte de muros delanteros y la alternancia
+## Tab entre Ladrón y Guardia.
 
-const MOVE_SPEED: float = 5.5
+const FOCUS_LERP_SPEED: float = 8.5
+const LOOK_AHEAD_DIST: float = 0.85
 const LIGHT_LERP_SPEED: float = 5.5
 const PRIORITY_ACTIVE: int = 10
 const PRIORITY_INACTIVE: int = 0
@@ -18,8 +19,13 @@ const PRIORITY_INACTIVE: int = 0
 @export var overview_pcam: PhantomCamera3D
 ## Nodos raíz de las salas conectadas del Vertical Slice.
 @export var room_nodes: Array[Node3D] = []
+## Actor del ladrón jugable.
+@export var thief_actor: DioramaActor
+## Actor del guardia (patrullable o controlable con Tab).
+@export var guard_actor: DioramaActor
 
 var _active_room: StringName = &"RoomBurgundy"
+var _controlled_role: StringName = &"thief"
 var _overview_enabled: bool = false
 var _room_bounds: Dictionary = {}
 var _room_lights: Dictionary = {}
@@ -32,13 +38,14 @@ var _room_centers: Dictionary = {}
 
 func _ready() -> void:
 	_cache_rooms()
+	_apply_controlled_role()
 	_apply_room_walls()
 	_snap_room_lights()
 	_update_camera_priorities()
 
 
 func _process(delta: float) -> void:
-	_handle_focus_movement(delta)
+	_update_focus_follow(delta)
 	_update_room_from_focus()
 	_interpolate_lights(delta)
 
@@ -50,6 +57,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not key_event.pressed or key_event.echo:
 		return
 	match key_event.keycode:
+		KEY_TAB:
+			var next_role: StringName = &"guard" if _controlled_role == &"thief" else &"thief"
+			set_controlled_role(next_role)
 		KEY_1:
 			_jump_to_room(&"RoomBurgundy")
 		KEY_2:
@@ -60,6 +70,26 @@ func _unhandled_input(event: InputEvent) -> void:
 			_jump_to_room(&"RoomGuardBooth")
 		KEY_0:
 			set_overview_enabled(not _overview_enabled)
+
+
+## Cambia el actor controlado por el jugador (&"thief" o &"guard").
+func set_controlled_role(role: StringName) -> void:
+	if role != &"thief" and role != &"guard":
+		return
+	_controlled_role = role
+	_apply_controlled_role()
+
+
+## Devuelve el rol actualmente controlado (&"thief" o &"guard").
+func get_controlled_role() -> StringName:
+	return _controlled_role
+
+
+## Devuelve el nodo DioramaActor que controla actualmente el jugador.
+func get_active_actor() -> DioramaActor:
+	if _controlled_role == &"guard" and guard_actor != null:
+		return guard_actor
+	return thief_actor
 
 
 ## Cambia la sala activa y actualiza los muros recortables y el objetivo.
@@ -99,6 +129,13 @@ func get_room_light_nodes(room_id: StringName) -> Array[Light3D]:
 ## Fuerza un paso instantáneo de interpolación de luces (útil en tests y arranque).
 func snap_lights_to_active_room() -> void:
 	_snap_room_lights()
+
+
+func _apply_controlled_role() -> void:
+	if thief_actor != null:
+		thief_actor.set_player_controlled(_controlled_role == &"thief")
+	if guard_actor != null:
+		guard_actor.set_player_controlled(_controlled_role == &"guard")
 
 
 func _cache_rooms() -> void:
@@ -150,23 +187,32 @@ func _rect_center_3d(rect: Rect2) -> Vector3:
 	return Vector3(mid.x, 0.0, mid.y)
 
 
-func _handle_focus_movement(delta: float) -> void:
+func _update_focus_follow(delta: float) -> void:
 	if focus_target == null:
 		return
-	var raw: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if raw.length_squared() < 0.001:
+	var active: DioramaActor = get_active_actor()
+	if active == null:
 		return
-	# Rotación de 45° acorde al ángulo diagonal de la cámara (-42°, 45°, 0).
-	var dir_3d: Vector3 = Vector3(raw.x, 0.0, raw.y).rotated(Vector3.UP, deg_to_rad(45.0))
-	focus_target.global_position += dir_3d.normalized() * MOVE_SPEED * delta
-	focus_target.global_position.x = clampf(focus_target.global_position.x, -12.5, 9.5)
-	focus_target.global_position.z = clampf(focus_target.global_position.z, -9.5, 3.5)
+	var planar_vel: Vector3 = active.get_planar_velocity()
+	var look_ahead: Vector3 = Vector3.ZERO
+	if planar_vel.length_squared() > 0.04:
+		look_ahead = planar_vel.normalized() * minf(planar_vel.length() * 0.25, LOOK_AHEAD_DIST)
+	var desired: Vector3 = Vector3(
+		clampf(active.global_position.x + look_ahead.x, -12.5, 9.5),
+		0.85,
+		clampf(active.global_position.z + look_ahead.z, -9.5, 3.5)
+	)
+	var weight: float = clampf(delta * FOCUS_LERP_SPEED, 0.0, 1.0)
+	focus_target.global_position = focus_target.global_position.lerp(desired, weight)
 
 
 func _update_room_from_focus() -> void:
-	if focus_target == null:
+	var ref_node: Node3D = get_active_actor()
+	if ref_node == null:
+		ref_node = focus_target
+	if ref_node == null:
 		return
-	var pt: Vector2 = Vector2(focus_target.global_position.x, focus_target.global_position.z)
+	var pt: Vector2 = Vector2(ref_node.global_position.x, ref_node.global_position.z)
 	for rid: StringName in _room_bounds.keys():
 		var rect: Rect2 = _room_bounds[rid]
 		if rect.has_point(pt):
@@ -211,8 +257,11 @@ func _jump_to_room(room_id: StringName) -> void:
 		return
 	set_overview_enabled(false)
 	set_active_room(room_id)
+	var active: DioramaActor = get_active_actor()
+	if active != null:
+		active.teleport_to(_room_centers[room_id])
 	if focus_target != null:
-		focus_target.global_position = _room_centers[room_id]
+		focus_target.global_position = _room_centers[room_id] + Vector3(0.0, 0.85, 0.0)
 
 
 func _update_camera_priorities() -> void:
