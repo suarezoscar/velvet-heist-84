@@ -1,0 +1,28 @@
+{
+  "name": "diorama_v2_architecture",
+  "description": "Carcasas arquitectónicas continuas por sala (0 solapes, 0 z-fighting, pilastras en esquinas, normales planas limpias) y props propios refinados (consola CRT sin efecto almohadón, bancos de galería, cordones de latón, pedestales y apliques).",
+  "assets": [
+    "room_burgundy_shell.glb",
+    "room_burgundy_front_cut.glb",
+    "room_burgundy_front_full.glb",
+    "room_emerald_shell.glb",
+    "room_emerald_front_cut.glb",
+    "room_emerald_front_full.glb",
+    "room_office_shell.glb",
+    "room_guard_shell.glb",
+    "room_guard_front_cut.glb",
+    "room_guard_front_full.glb",
+    "diorama_cctv_desk.glb",
+    "diorama_gallery_bench.glb",
+    "diorama_stanchion_rope.glb",
+    "diorama_pedestal.glb",
+    "diorama_wall_sconce.glb"
+  ],
+  "generator": "tools/blender_scripts/gen_diorama_architecture_v2.py",
+  "source": {
+    "origin": "procedural",
+    "url": "https://github.com/suarezoscar/velvet-heist-84",
+    "license": "CC0-1.0 / proyecto propio",
+    "author": "Velvet Heist '84 (script bpy reproducible)"
+  }
+}

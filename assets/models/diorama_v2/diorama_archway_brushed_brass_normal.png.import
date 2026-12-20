@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cshlyxrhci2oh"
-path="res://.godot/imported/diorama_archway_brushed_brass_normal.png-7580ec4d0ad1ceb2d00a5ad3972b89b5.ctex"
+path.s3tc="res://.godot/imported/diorama_archway_brushed_brass_normal.png-7580ec4d0ad1ceb2d00a5ad3972b89b5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b279f316eb0468458f5afc737db9e3f2"
@@ -14,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/diorama_v2/diorama_archway_brushed_brass_normal.png"
-dest_files=["res://.godot/imported/diorama_archway_brushed_brass_normal.png-7580ec4d0ad1ceb2d00a5ad3972b89b5.ctex"]
+dest_files=["res://.godot/imported/diorama_archway_brushed_brass_normal.png-7580ec4d0ad1ceb2d00a5ad3972b89b5.s3tc.ctex"]
 
 [params]
 

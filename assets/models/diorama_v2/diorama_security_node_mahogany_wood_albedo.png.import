@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgn4go7whsqth"
-path="res://.godot/imported/diorama_security_node_mahogany_wood_albedo.png-f54c1a064431a6e17b78caf046b91270.ctex"
+path.s3tc="res://.godot/imported/diorama_security_node_mahogany_wood_albedo.png-f54c1a064431a6e17b78caf046b91270.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "06c0aabeddf3869395e3afdb49a1540b"
@@ -14,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/diorama_v2/diorama_security_node_mahogany_wood_albedo.png"
-dest_files=["res://.godot/imported/diorama_security_node_mahogany_wood_albedo.png-f54c1a064431a6e17b78caf046b91270.ctex"]
+dest_files=["res://.godot/imported/diorama_security_node_mahogany_wood_albedo.png-f54c1a064431a6e17b78caf046b91270.s3tc.ctex"]
 
 [params]
 

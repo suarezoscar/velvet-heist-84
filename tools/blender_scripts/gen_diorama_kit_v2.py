@@ -169,7 +169,7 @@ def create_beveled_box(
     obj.location = Vector(center)
     obj.data.materials.append(mat)
     for poly in obj.data.polygons:
-        poly.use_smooth = True
+        poly.use_smooth = False
     bpy.context.collection.objects.link(obj)
     return obj
 
