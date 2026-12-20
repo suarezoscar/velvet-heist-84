@@ -16,5 +16,6 @@ Los comandos viven en `tools/ci/` y se ejecutan desde la raíz. Orden de comprob
    - el validador sobre cada `.glb` o script de Blender modificado.
 7. Tests de las herramientas de CI, si cambia `tools/ci/`: `./tools/ci/qa_*.sh`.
 8. Prueba manual breve cuando la tarea afecte al game feel: describir qué se probó y qué se vio.
+9. Verificación visual por MCP: cuando el cambio afecte a arte 3D, materiales, iluminación, cámara o HUD, aportar evidencia visual real con `look` (Blender MCP) o `runtime_screenshot` (Godot MCP); si el editor no está abierto, declararlo explícitamente en el informe.
 
 Informe de evidencia obligatorio al cerrar: comando ejecutado, código de salida, resultado real y archivos afectados. Un paso que no se pudo ejecutar se informa con su motivo, nunca como superado.

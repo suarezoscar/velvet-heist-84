@@ -1,5 +1,7 @@
 # Documentos de diseño por sistema
 
+> **Visión 2.0 (2026-12-20):** la dirección vigente del juego está en [`docs/gdd/vision-2.md`](../vision-2.md), junto con [`docs/gdd/pillars.md`](../pillars.md), [`docs/gdd/art_style.md`](../art_style.md) («Terciopelo y Latón») y [`characters.md`](characters.md). El resto de documentos de este índice (`heist.md`, `interaction.md`, `vision.md`, etc.) quedan congelados como referencia histórica de la v0.1.x hasta validar el Vertical Slice de 3-4 salas.
+
 Un documento por sistema de juego. Los escribe y mantiene `game-designer` con `/design`; el usuario los aprueba. La plantilla está en `.claude/skills/design/references/system-template.md`.
 
 Reglas:

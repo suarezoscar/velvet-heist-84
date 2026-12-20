@@ -1,1 +1,0 @@
-../../.agents/skills/THIRD_PARTY_NOTICES.md
