@@ -1,0 +1,84 @@
+{
+  "name": "diorama_v2_polyhaven_props",
+  "description": "Mobiliario y decoración CC0 de Poly Haven (resolución 1k, decimados y con pivote bottom_center) para vestir las 4 salas del diorama «Terciopelo y Latón».",
+  "assets": [
+    {
+      "file": "props_ph/ph_marble_bust.glb",
+      "polyhaven_id": "marble_bust_01",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/marble_bust_01",
+      "license": "CC0-1.0",
+      "dimensions_m": [0.29, 0.33, 0.56],
+      "triangles": 3800
+    },
+    {
+      "file": "props_ph/ph_brass_vase.glb",
+      "polyhaven_id": "brass_vase_01",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/brass_vase_01",
+      "license": "CC0-1.0",
+      "dimensions_m": [0.22, 0.22, 0.68],
+      "triangles": 3499
+    },
+    {
+      "file": "props_ph/ph_ceramic_vase.glb",
+      "polyhaven_id": "antique_ceramic_vase_01",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "license": "CC0-1.0",
+      "dimensions_m": [0.28, 0.28, 0.48],
+      "triangles": 3200
+    },
+    {
+      "file": "props_ph/ph_potted_plant.glb",
+      "polyhaven_id": "potted_plant_02",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "license": "CC0-1.0",
+      "dimensions_m": [0.88, 0.82, 1.05],
+      "triangles": 5582
+    },
+    {
+      "file": "props_ph/ph_vintage_cabinet.glb",
+      "polyhaven_id": "vintage_cabinet_01",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/vintage_cabinet_01",
+      "license": "CC0-1.0",
+      "dimensions_m": [1.92, 0.64, 2.12],
+      "triangles": 4879
+    },
+    {
+      "file": "props_ph/ph_vintage_sofa.glb",
+      "polyhaven_id": "sofa_02",
+      "author": "Kirill Sannikov",
+      "url": "https://polyhaven.com/a/sofa_02",
+      "license": "CC0-1.0",
+      "dimensions_m": [1.78, 0.81, 0.70],
+      "triangles": 2728
+    },
+    {
+      "file": "props_ph/ph_leather_chair.glb",
+      "polyhaven_id": "dining_chair_02",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/dining_chair_02",
+      "license": "CC0-1.0",
+      "dimensions_m": [0.42, 0.56, 0.95],
+      "triangles": 3500
+    },
+    {
+      "file": "props_ph/ph_book_set.glb",
+      "polyhaven_id": "decorative_book_set_01",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/decorative_book_set_01",
+      "license": "CC0-1.0",
+      "dimensions_m": [0.28, 0.44, 0.39],
+      "triangles": 1994
+    }
+  ],
+  "source": {
+    "origin": "polyhaven",
+    "url": "https://polyhaven.com/",
+    "license": "CC0-1.0",
+    "author": "Rico Cilliers, James Ray Cock, Kirill Sannikov"
+  }
+}

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2y2hhabm7546"
-path="res://.godot/imported/diorama_cctv_desk_mahogany_wood_albedo.png-4766dc9cb1954fc15d45a93388dbb62f.ctex"
+path.s3tc="res://.godot/imported/diorama_cctv_desk_mahogany_wood_albedo.png-4766dc9cb1954fc15d45a93388dbb62f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "06c0aabeddf3869395e3afdb49a1540b"
@@ -14,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/diorama_v2/diorama_cctv_desk_mahogany_wood_albedo.png"
-dest_files=["res://.godot/imported/diorama_cctv_desk_mahogany_wood_albedo.png-4766dc9cb1954fc15d45a93388dbb62f.ctex"]
+dest_files=["res://.godot/imported/diorama_cctv_desk_mahogany_wood_albedo.png-4766dc9cb1954fc15d45a93388dbb62f.s3tc.ctex"]
 
 [params]
 

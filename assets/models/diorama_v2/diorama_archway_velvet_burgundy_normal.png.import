@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4cfjk4icufc"
-path="res://.godot/imported/diorama_archway_velvet_burgundy_normal.png-ea051216b6849e2e2d9e70761dc7567e.ctex"
+path.s3tc="res://.godot/imported/diorama_archway_velvet_burgundy_normal.png-ea051216b6849e2e2d9e70761dc7567e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "962876bf71ba1a27fe121b4c815a963f"
@@ -14,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/diorama_v2/diorama_archway_velvet_burgundy_normal.png"
-dest_files=["res://.godot/imported/diorama_archway_velvet_burgundy_normal.png-ea051216b6849e2e2d9e70761dc7567e.ctex"]
+dest_files=["res://.godot/imported/diorama_archway_velvet_burgundy_normal.png-ea051216b6849e2e2d9e70761dc7567e.s3tc.ctex"]
 
 [params]
 
