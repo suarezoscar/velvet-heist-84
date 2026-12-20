@@ -9,7 +9,7 @@
 - **Guardia**: vigilante clásico de museo europeo de 1984, de silueta robusta y reconocible por su gorra de plato, su uniforme azul marino, su placa de latón y el haz cálido de su linterna Maglite.
 
 ## Reglas
-- **Decisión (Visión 2.0)**: se abandonan los modelos de proporciones realistas diminutas de Mixamo (`thief_crypto.glb`, `guard_swat.glb`) en favor de **siluetas adultas estilizadas** con acabado **PBR estilizado suave** (formas limpias con biseles, sombreado suave y grano PBR fino; sin facetas planas tipo origami, ni cabeza caricaturesca, ni rasgos infantiles). Se leen sin aros neón ni carteles flotantes.
+- **Decisión (Visión 2.0)**: se abandonan los modelos de proporciones realistas diminutas de Mixamo (`thief_crypto.glb`, `guard_swat.glb`) en favor de **siluetas adultas estilizadas** tipo **figurita de diorama elegante** con acabado **PBR estilizado suave** (formas limpias torneadas con uniones suaves, sombreado suave y **rostro minimalista bajo la sombra del ala del fedora o la visera de la gorra, sin ojos detallados**; sin facetas planas tipo origami, ni cabeza caricaturesca, ni rasgos infantiles). Se leen sin aros neón ni carteles flotantes.
 - **Vestuario único del ladrón**: esmoquin azul medianoche de cola corta con solapa burdeos, pantalón estrecho, fedora azul medianoche con cinta fina de latón, zapatos de suela blanda y **guantes blancos nítidos**. Los guantes cumplen una función diegética clave: en penumbra destacan con suavidad y bajo la luz o linterna se delatan con claridad.
 - **Vestuario único del guardia**: uniforme clásico azul marino de 1984 con camisa azul claro, gorra de plato con visera y placa de latón, cinturón de cuero con sus herramientas (bote de talco, carrete de hilo, llave de cerrojo), walkie-talkie y linterna Maglite.
 - **Prohibido en ambos** (pilares 1 y 6): luces emisivas o LED, gafas de visión nocturna o tácticas, cascos, chalecos tácticos tipo SWAT, rodilleras, pistoleras, armas de fuego y manchas que se lean como sangre.
@@ -39,7 +39,7 @@ La legibilidad de la silueta sustituye a las ayudas artificiales:
 
 ## Estado
 - Los modelos antiguos (`assets/models/characters/thief_crypto.glb` y `guard_swat.glb`) se mantienen solo para no romper las escenas v0.1.x existentes.
-- En el **Hito 2 del Vertical Slice** (`docs/gdd/vision-2.md`) se crean los primeros modelos estilizados de ladrón y guardia bajo el estilo «Terciopelo y Latón».
+- En el **Hito 2 del Vertical Slice** (`docs/gdd/vision-2.md`) se crean los primeros modelos estilizados de ladrón (`thief_velvet.glb`) y guardia (`guard_velvet.glb`) directamente en Blender (`tools/blender_scripts/gen_diorama_characters_v2.py`, reproducible y sin gastar créditos) bajo el estilo «Terciopelo y Latón».
 
 ## Preguntas abiertas
 Ninguna.
