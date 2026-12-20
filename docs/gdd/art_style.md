@@ -1,105 +1,55 @@
-# Estilo artístico
+# Estilo artístico — «Terciopelo y Latón»
 
-Estado: en curso (bloque 6, fase 1 #181). Sustituye al estilo plano previsto en #148. Desde #189 (aprobado por el usuario el 2026-11-07), **minimalismo noir**: escenario tranquilo, niebla mínima y luz suave.
+Estado: aprobado por el usuario el **2026-12-20** (Visión 2.0, ver `docs/gdd/vision-2.md`). Sustituye al cel-shading y al minimalismo noir de `#181`–`#194` (el código y los shaders previos permanecen intactos en el repositorio hasta validar el Vertical Slice de 3-4 salas).
 
 ## Dirección
-Cel-shading de cómic ochentero sobre una noche neo-noir de 1984: luz en tres bandas, contorno
-negro y una paleta nocturna con neones. El tono sigue siendo neo-noir, no caricaturesco
-(`pillars.md`, pilar 1): el cartoon está en el trazo, no en las proporciones ni en el humor.
-Manda la legibilidad del sigilo: la niebla de guerra va encima de todo y lo que se ve o no se
-ve tiene que leerse a la primera.
+Diorama teatral de lujo europeo de 1984: **«Terciopelo y Latón»**. Se abandonan el cel-shading con contornos negros y el neón synthwave rosa/cian. En su lugar, materiales PBR estilizados y táctiles (terciopelo mate, caoba barnizada, parqué en espiga con reflejo suave, mármol pulido, latón cepillado) bañados por focos cálidos teatrales que recortan cada sala contra la penumbra azul medianoche de las salas vecinas.
 
-## Regla de jerarquía (#189)
-Toda pieza de arte nueva la cumple.
-- **El escenario vive en una franja estrecha**: colores apagados, poca saturación y poco contraste entre tonos vecinos. Paredes y suelos son casi lisos; la forma la dan las piezas 3D (marcos, cornisas, pilastras), no los dibujos.
-- **Solo sale de esa franja lo que es del juego**: personajes (neón rosa y cian), botín, lo que se puede usar, luces que delatan (ámbar cálido) y alarmas (rojo).
-- **La niebla es lo más tranquilo de la pantalla**: casi negra, con los muros como línea tenue y nada más.
-- **Código de color de la luz**: **cálido = te ven** (lámparas, que cuentan para el sigilo); **frío = ambiente** (luna y claraboyas, que no delatan).
-- Si una pieza nueva llama la atención y no es del juego, se apaga.
+El tono es adulto, elegante y pícaro (`pillars.md`, pilar 1): ni gris técnico ni caricatura infantil. Piensa en una maqueta de museo europeo de los 80 iluminada como un escenario de cine (referencias de cámara, volumen y materiales: *Hitman GO*, *Luigi's Mansion 3*, *Gran Hotel Budapest* de noche).
 
-## Capas (#191)
-Pocas capas y cada una con un trabajo:
-- **Trazo** de 2 cm (antes 5), solo en lo jugable: personajes, botín, puertas, cajas fuertes, rejillas y cuadros de puertas. Va en los grupos de `CelConverter.GAMEPLAY_GROUPS`. La arquitectura y el decorado no llevan trazo; sus bordes los marca la luz.
-- **Efectos de pantalla**: solo glow (neones) y SSAO suave (intensidad 1). Sin SSR, sin SDFGI y sin niebla volumétrica; la luz ambiente sube a 0,45 para compensar (#193), con las lámparas un 30 % más fuertes y las claraboyas a 6.
-- **Modelos de color plano**: el cel-shading usa el color medio de cada textura, sin textura ni relieve (`flat_textures`). Los cuadros (`assets/textures/paintings/`) conservan su imagen.
-- **Paredes recortadas por sala** (#193, sustituye a los rayos X en círculo): las paredes y tabiques entre la cámara y la sala del jugador bajan a 1 m en 0,25 s, con la cara interior como tapa (`WallCutaway`, `NightLook.cutaway_*`). Los muebles y columnas solo se cortan en la franja de las paredes de delante. Si algo alto tapa al jugador local, se ve su silueta rosa (`silhouette.gdshader`).
-- **Luz de borde** de los personajes a 0,5 (antes 0,8).
-- **Botín** (#194): brillo frío y suave en el modelo de cada pieza candidata (`piece_glow.gdshader` como `material_overlay`; `NightLook.piece_glow_*`). Sigue la memoria de la niebla porque va pegado al modelo. No hay focos sobre las piezas.
-- **Haz de linterna**: un cono que suma un 1,5 % de luz (`FlashlightCone`, `beam_cone_alpha`), hijo de la luz. Sustituye a la niebla volumétrica y se ve también en la niebla de guerra (P2.1: el ladrón ve todos los haces).
+## Cámara de diorama cinematográfico
+- **Perspectiva 3D con teleobjetivo suave** (FOV ~28–32°), sustituyendo la cámara ortográfica lejana.
+- **Ángulo diagonal 3/4 elevado** (~32–45°), conservando la lectura táctica y la orientación de movimiento.
+- **Encuadre cercano**: muestra la sala activa completa y los umbrales de las salas contiguas, dando presencia real a personajes y muebles sin necesidad de iconos pegados encima.
+- **Maqueta seccionada**: los muros cortados superiormente llevan una tapa limpia en negro mate (`#0d0f17`), reforzando la sensación de diorama arquitectónico.
 
-## Muebles y coherencia (#178)
-- **Estilo de los muebles**: low-poly, bordes con un bisel mínimo y sin texturas, con la paleta corta de materiales: caoba (`MahoganyWood`), madera clara (`ParquetWood`), cartón (`ArchivePaper`), mármol (`MarbleWhite`), acero (`Steel80s`) y gris de servicio (`ServicePaint`), con latón (`BrassGold`) en los detalles. Silueta reconocible vista desde arriba en diagonal. Salen de `tools/blender_scripts/gen_museum_props.py`.
-- **El juego no cambia**: cada mueble se estira a la caja de colisión de su cobertura (`LevelDressingBuilder.PROP_MODELS`).
-- **Coherencia**: cada sala cuenta su historia con sus muebles. Las salas públicas llevan mobiliario de exposición (vitrinas, peanas, esculturas, bancos y paneles expositivos); las de servicio, mobiliario de trabajo (oficina, taller, almacén, máquinas). Las excepciones se cuentan, por ejemplo una galería en montaje.
-- **Botín**: color plano y mate elegido a mano por modelo (`MuseumFinishes.piece_colors`), con el brillo en su propio color.
-
-## Paleta
+## Paleta orientativa
 | Uso | Color |
 |---|---|
-| Noche, fondo | `#0b0e1a` |
-| Noche, sombra | `#1b2140` |
-| Muro oscuro | `#2e3666` |
-| Muro iluminado | `#4a5590` |
-| Piel | `#e0a98a` |
-| Ropa | `#3a2e4f` |
-| Neón rosa (ladrón, luz de borde) | `#ff3ea5` |
-| Neón cian (guardias, luz de borde) | `#2ef2ff` |
-| Alarma | `#ff3b30` |
-| Lámpara ámbar | `#ffb627` |
+| Terciopelo burdeos (galería principal) | `#5a1628` |
+| Verde esmeralda (galerías secundarias) | `#1d3636` |
+| Caoba oscura (zócalos, mobiliario noble) | `#2a1610` |
+| Parqué cálido en espiga | `#5c3422` |
+| Latón cepillado (marcos, vitrinas, herrajes, diales) | `#d8ae52` |
+| Papel crema (tarjetas, etiquetas, guantes del ladrón) | `#f2e8d0` |
+| Sombra / penumbra azul medianoche | `#0d1226` |
+| Tapa de muro seccionado | `#0d0f17` |
+| Foco cálido teatral / linterna | `#ffd682` |
+| Alarma carmesí | `#b82334` |
 
-Los valores viven en `data/visual/night_look.tres` (`NightLook`).
+**Código de color de la luz**: **cálido = te delata** (focos de galería y linternas, cuentan para el sigilo); **frío azul medianoche = ambiente y penumbra** (no delata).
 
-## Cómo se aplica
-- **Luz**: `assets/shaders/cel_light.gdshaderinc`, tres bandas (luz, penumbra tintada, sombra),
-  con un paso blando entre ellas (`band_softness` 0,15 desde #189). La sombra es la luz ambiente
-  plana azul noche del `WorldEnvironment`. Sombras suaves (`shadow_blur` 3) en todas las luces.
-  Luna fría por claraboyas en las salas grandes (#189).
-- **Materiales**: `cel_toon.gdshader` (color, textura, mapa de normales, emisión con máscara y
-  luz de borde Fresnel). `CelConverter` lo pone en lugar de cada `StandardMaterial3D` del mapa
-  al cargarlo; ningún `.glb` se reexporta. Lo transparente, lo que no recibe luz y el grupo
-  `no_cel` se quedan como están.
-- **Muros**: `wall_xray.gdshader` comparte la luz cel y el recorte de WallXRay.
-- **Contorno**: `outline.gdshader`, malla invertida como `next_pass`; las cajas se inflan hacia
-  sus esquinas (`box_mode`) para que no se abran. Desde #191, solo en lo jugable (ver «Capas»).
-- **Entorno**: `NightEnvironmentSetup` (`src/vfx/setup_environment.gd`): cielo synthwave procedural
-  `night_sky.gdshader` sin texturas, glow suave y SSAO suave (desde #191, sin SSR, SDFGI ni
-  niebla volumétrica). Luna fría con sombras.
+## Visibilidad («Casa de muñecas en penumbra») y lectura diegética
+- **Salas fuera de tu vista**: no se tapan con una mancha negra opaca. Quedan visibles como una maqueta en penumbra azul medianoche serena, sin personajes ni acciones dinámicas dentro. Tu zona visible se ilumina cálida y viva.
+- **Cero aros neón y cero carteles flotantes**: prohibidos los aros rosa/cian en el suelo y las etiquetas «TÚ», «2», etc. sobre las cabezas.
+- **Exposición diegética**: si el ladrón está en sombra se funde en la penumbra azul; cuando lo toca un foco o una linterna, su silueta y sus **guantes blancos** cobran brillo cálido inmediato.
+- **Ruido**: audio posicional fiel a la superficie (alfombra vs mármol/parqué) acompañado de ondas diegéticas muy sutiles en el suelo. Sin vúmetro técnico ni anillos invasivos.
+- **Interacción en el mundo**: abrir seguros y la Pieza Maestra ocurre sobre el propio objeto mediante un aro/dial discreto de latón (sin ventanas 2D que tapen el diorama), con 1–2 pulsos de precisión opcionales y cancelación instantánea.
 
-## Kit del museo (#177, fase 2)
-Las paredes siguen siendo las cajas de `LevelArchitectureBuilder`, así que la colisión, la vista, la navegación y los rayos X no cambian. Solo se pinta su superficie y se añaden piezas sueltas sin colisión.
+## HUD físico y asimétrico de 1984
+**Prohibidas** las cajas oscuras translúcidas con bordes brillantes/neón o el aspecto de panel genérico. Todo elemento del HUD debe sentirse como un **objeto físico real de 1984** propio de su bando, reforzando la fantasía al rotar entre rondas:
 
-**Paredes.** Las pinta `museum_wall.gdshader`. Al cargar el nivel, `MuseumFinishBuilder` genera desde el JSON un mapa de salas, con celdas de 0,25 m. Cada cara mira en ese mapa a qué sala da, y la sala decide su familia:
+- **HUD del Ladrón**:
+  - **Tarjeta de visita en papel crema** con sellos de lacre burdeos (muestra el objetivo y se tacha/sella al caer cada seguro).
+  - **Reloj de bolsillo de latón** con aguja real para el tiempo restante del golpe.
+  - **Ranuras de maletín forrado en terciopelo** con los trucos dibujados/ilustrados (despertador de cuerda / moneda, humo teatral / apagón).
+- **HUD del Guardia**:
+  - **Portapapeles de turno** y **etiquetas Dymo de plástico** de 1984 con el estado del golpe y los avisos clave.
+  - **Reloj de pulsera analógico** para el tiempo del turno.
+  - **Campana física de alarma** que vibra cuando salta la alerta.
+  - **Cinturón de cuero** con herramientas ilustradas (bote de talco, carrete de hilo con campanilla, llave de cerrojo, walkie-talkie).
 
-| Familia | Salas | Acabado |
-|---|---|---|
-| Pública | galerías, vestíbulo, despacho, biblioteca | zócalo, friso oscuro, moldura de latón y paño liso en uno de tres colores: azul noche, granate o verde botella |
-| Servicio | pasillos, taller, archivo, garita, vestuario, muelle | gris azulado liso |
-| Cámara | cámara, joyas | acero liso |
-| Exterior | callejón | bloque oscuro |
-
-Desde #189 los dibujos (rayas, paneles, juntas, franjas y remaches) siguen en el shader, pero `wall_pattern_strength` los deja en 0. Los suelos llevan su dibujo al 25 % (`floor_pattern_strength`), que basta para reconocer el material.
-
-**Suelos.** Los pinta `museum_floor.gdshader` según la superficie que da el JSON a cada sala:
-
-| Superficie | Dibujo |
-|---|---|
-| `marble` | ajedrezado con vetas |
-| `wood_parquet` | espiga |
-| `carpet` | rombos ochenteros con cenefa, con un color por sala |
-| `linoleum` | baldosa con franja ámbar junto a las paredes |
-| `asphalt` | asfalto con manchas |
-
-**Piezas.** Salen de `tools/blender_scripts/gen_museum_kit.py` y las coloca `MuseumKitBuilder`:
-- Un marco en cada paso, de familia `public`, `service` o `vault`. Si las dos salas son de familias distintas, gana la más fuerte: cámara, luego servicio, luego pública.
-- Un dintel de muro sobre cada paso, a partir de 2,4 m.
-- Pilastras de mármol en las esquinas y cruces que solo tocan salas públicas.
-- El marco de la ventana de la garita.
-- Claraboyas (#189): un foco frío desde 9 m con una máscara rectangular de bordes suaves, en las salas de `skylights`. No son `Lamp3D` y no cuentan para el sigilo.
-
-Todas las piezas usan materiales de `WallXRay`: luz cel, contorno, y recorte delante del jugador local.
-
-Los colores viven en `data/visual/museum_finishes.tres` (`MuseumFinishes`).
-
-## Assets generados con IA
-Cada asset lleva en su ficha herramienta, fecha, prompt y términos de uso de la herramienta, y
-pasa el validador (medidas en metros, pivote en el suelo, frente hacia -Z).
+## Personajes y assets
+- El diseño de vestuario, silueta, proporciones y presupuesto de los personajes se define en `docs/gdd/systems/characters.md`.
+- Todo asset nuevo (`.glb` o textura) mantiene su ficha en `tools/blender_scripts/specs/<nombre>.json` con origen, fecha, licencia/herramienta y validación en `pass` (regla 02): 1 unidad Blender = 1 m Godot, pivote en el suelo y frente hacia `-Z`.
+- Las texturas fotográficas y los acabados de cel-shading de la v0.1.x no se reutilizan en el Vertical Slice de Visión 2.0 salvo aprobación expresa.

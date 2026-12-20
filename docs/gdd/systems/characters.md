@@ -1,44 +1,45 @@
 # Personajes: vestuario, silueta y presupuesto
 
-- **Estado**: aprobado por el usuario el 2026-10-22.
-- **Origen**: MASTER_GSD §2 (fantasía de los roles) y §6.1 (paleta y medidas); auditoría de la Fase 1 (pilar 1 y presupuesto de triángulos). 2026-10-22.
-- **Relacionado**: `stealth.md` (los puntos de visibilidad dependen de la altura del modelo), `.agents/rules/02-blender-assets.md` (pipeline y fichas).
+- **Estado**: actualizado y aprobado por el usuario el **2026-12-20** (Visión 2.0, ver `docs/gdd/vision-2.md` y `docs/gdd/art_style.md`). Sustituye a la decisión previa del 2026-10-22 (proporciones realistas de Mixamo, guantes negros y cámara ortográfica de tamaño 14).
+- **Origen**: Visión 2.0 («Terciopelo y Latón», cámara de diorama cinematográfico y lectura diegética sin aros neón).
+- **Relacionado**: `docs/gdd/art_style.md` (paleta y materiales), `stealth.md` (puntos de visibilidad según altura), `.agents/rules/02-blender-assets.md` (pipeline y fichas).
 
 ## Fantasía
-- **Ladrón**: un ladrón de guante blanco de cine de los 80, elegante y sin armas. Se le reconoce por la silueta, no por luces.
-- **Guardias**: vigilantes de seguridad privada de 1984, uniformados y algo cansados; se les reconoce por la gorra y la linterna, no por el equipo táctico.
+- **Ladrón**: un caballero ladrón de guante blanco de 1984, esbelto, elegante y sin armas. Su silueta y el contraste de sus guantes blancos se leen al instante tanto en sombra como bajo un foco.
+- **Guardia**: vigilante clásico de museo europeo de 1984, de silueta robusta y reconocible por su gorra de plato, su uniforme azul marino, su placa de latón y el haz cálido de su linterna Maglite.
 
 ## Reglas
-- **Decisión**: se sustituyen `thief_crypto.glb` y `guard_swat.glb` por modelos de proporciones realistas, de Mixamo o retexturizados en Blender. Las dos alternativas estilizadas que hubo en el repo (`thief_stylized`, `guard_stylized`, borradas en la limpieza del bloque 6) acertaban en el vestuario, pero eran cabezonas: chocaban con "neo-noir, no caricaturesco" (pilar 1).
-- **Vestuario objetivo del ladrón**: jersey de cuello alto o esmoquin negro (VelvetBlack), pantalón estrecho, guantes negros (decisión del usuario, 2026-10-22; "guante blanco" en el GSD es una expresión, no el color), zapatos de suela blanda; como mucho un gorro o un antifaz.
-- **Vestuario objetivo del guardia**: gorra de plato, camisa con parche o placa (GuardNavy o azul claro), corbata, pantalón de uniforme, zapatos o botas de servicio, cinturón con llavero, porra de madera, walkie-talkie y Maglite.
-- **Prohibido en los dos** (pilares 1 y 6): luces emisivas o LED, gafas de visión nocturna o tácticas, cascos, chalecos tácticos, rodilleras, pistoleras, armas de fuego y manchas que se lean como sangre.
-- **Silueta**: ladrón y guardia se distinguen en negro sobre fondo claro a 140 px de alto, el tamaño en pantalla con la cámara ortográfica de tamaño 14 a 1080p.
-- **Medidas**: altura de 1,7-1,85 m. La cabeza debe quedar cerca del punto de visibilidad de cabeza de `stealth.md` (1,6 m) y el pecho cerca del de pecho (1,2 m); si el modelo se aparta más de 0,1 m, se revisan los puntos en `stealth.md`.
-- **Animaciones** que debe traer cada modelo: reposo, paso, sigilo (puede ser `tiptoe_walk`) y carrera; el ladrón, además, agachado en reposo y en marcha. No hacen falta animaciones de cuerpo a tierra ni de cobertura (aplazadas en `stealth.md`).
+- **Decisión (Visión 2.0)**: se abandonan los modelos de proporciones realistas diminutas de Mixamo (`thief_crypto.glb`, `guard_swat.glb`) en favor de **siluetas adultas estilizadas** (proporciones sobrias tipo *Hitman GO* / *Gran Hotel Budapest*, sin cabeza caricaturesca ni rasgos infantiles). Se leen sin aros neón ni carteles flotantes.
+- **Vestuario del ladrón**: esmoquin o gabardina azul medianoche con solapa discreta (burdeos o crema), pantalón estrecho, sombrero/fedora elegante (opcionalmente con cinta fina de latón), zapatos de suela blanda y **guantes blancos nítidos**. Los guantes cumplen una función diegética clave: en penumbra destacan con suavidad y bajo la luz o linterna se delatan con claridad.
+- **Vestuario del guardia**: uniforme clásico azul marino de 1984, gorra de plato con visera y placa/escudo de latón, cinturón de cuero con sus herramientas (bote de talco, carrete de hilo, llave de cerrojo), walkie-talkie y linterna Maglite.
+- **Prohibido en ambos** (pilares 1 y 6): luces emisivas o LED, gafas de visión nocturna o tácticas, cascos, chalecos tácticos tipo SWAT, rodilleras, pistoleras, armas de fuego y manchas que se lean como sangre.
+- **Silueta y legibilidad sin HUD**: ladrón y guardia deben distinguirse inequívocamente por silueta y contraste de color en el **encuadre de diorama cinematográfico** (FOV ~28–32° en diagonal 3/4), **sin aros neón ni etiquetas flotantes («TÚ», «2»)**.
+- **Medidas**: altura de **1,70–1,85 m**. Los puntos de visibilidad de cabeza y pecho en `stealth.md` se ajustan si un modelo estilizado se aparta más de 0,1 m.
+- **Animaciones** que debe traer cada modelo: reposo, paso, sigilo y carrera; el ladrón, además, agachado en reposo y marcha, ocultarse/salir de un escondite (cortina o mueble) e interactuar con seguros; el guardia, además, barrer con la linterna, colocar trampa/echar cerrojo y usar walkie-talkie.
 
 ## Números
-No van en `.tres`: el presupuesto se fija en la ficha de cada asset (`tools/blender_scripts/specs/<nombre>.json`), como manda la regla 02.
+El presupuesto se fija en la ficha de cada asset (`tools/blender_scripts/specs/<nombre>.json`), como manda la regla 02.
 
 | Mando | Dónde | Tipo | Rango aceptable | Valor y por qué |
 |---|---|---|---|---|
-| Triángulos por personaje | ficha del asset → presupuesto de triángulos | sensación (legibilidad y coste) | 5.000-10.000 | ≤ 10.000. A unos 140 px de alto no se aprecia más detalle, y hay hasta 5 personajes con varias pasadas de sombra por las linternas. Se aplica a los modelos nuevos; no se reducen los actuales, que se sustituyen. |
+| Triángulos por personaje | ficha del asset → presupuesto de triángulos | sensación (legibilidad y coste) | 4.000–10.000 | ≤ 10.000. Las formas limpias y estilizadas del diorama permiten siluetas muy expresivas dentro del presupuesto, con sombras suaves de varios focos y linternas. |
 
 ## Contrajuego
-No es una mecánica. Su papel en la asimetría es la legibilidad: cuando el guardia ilumina al ladrón tiene que reconocerlo al instante, y el ladrón tiene que distinguir a cada guardia por su linterna y su silueta.
-
+La legibilidad de la silueta sustituye a las ayudas artificiales:
 | Acción | Quién | Qué percibe el otro bando | Cómo puede responder |
 |---|---|---|---|
-| Entrar en el cono de una linterna | ladrón | Silueta oscura inconfundible frente a la de un guardia | Salir del cono y agacharse tras cobertura. |
+| Entrar en un foco o cono de linterna | ladrón | Silueta esbelta y **guantes blancos** iluminados en cálido | Escapar a la sombra, lanzar humo teatral o meterse tras una cortina/mueble. |
+| Vigilar con la linterna | guardia | Haz cálido y silueta robusta con gorra y placa de latón | Bordear el cono por la espalda, distraerlo con el despertador o esperar en escondite. |
 
 ## Qué medir
 | Evento o comprobación | Pregunta que responde | Señal de alarma |
 |---|---|---|
-| Validación del asset (FEAT-001) | ¿Respeta el presupuesto, la altura y los materiales? | Triángulos > 10.000, altura fuera de 1,7-1,85 m, un material emisivo. |
-| Captura de silueta a 140 px | ¿Se distinguen los dos roles? | Revisión del usuario: los confunde. |
+| Validación del asset (regla 02) | ¿Respeta presupuesto, escala, pivote y materiales sin emisivos? | Triángulos > 10.000, altura fuera de 1,70–1,85 m, material emisivo. |
+| Captura en el diorama sin HUD | ¿Se distinguen ladrón, guardia y exposición (sombra vs luz) sin aros ni texto? | Revisión del usuario: confunde roles o no lee si el ladrón está expuesto. |
 
 ## Estado
-Los modelos actuales (`assets/models/characters/thief_crypto.glb`, 29.012 tris, y `guard_swat.glb`, 19.450 tris) incumplen el vestuario y el presupuesto; se sustituyen en una FEAT de `technical-artist`. Las previews de `assets/previews/characters/` están rotas (miembros sueltos y torsos en negro).
+- Los modelos antiguos (`assets/models/characters/thief_crypto.glb` y `guard_swat.glb`) se mantienen solo para no romper las escenas v0.1.x existentes.
+- En el **Hito 2 del Vertical Slice** (`docs/gdd/vision-2.md`) se crean los primeros modelos estilizados de ladrón y guardia bajo el estilo «Terciopelo y Latón».
 
 ## Preguntas abiertas
 Ninguna.
